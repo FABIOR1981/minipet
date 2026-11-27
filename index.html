@@ -8,7 +8,7 @@
 
   <!-- PWA Meta Tags -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#b388ff">
+  <meta name="theme-color" content="#fbf8ff">
   <link rel="apple-touch-icon" href="img/icon-192.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,29 +51,36 @@
     <symbol id="i-juego-comida" viewBox="0 0 24 24"><path d="M12 7.500c-2.500-2-7-1.500-8 2.500-1 4 1.500 10 4 11 1.300.5 2.300-.8 4-.8s2.700 1.300 4 .8c2.500-1 5-7 4-11-1-4-5.500-4.500-8-2.500z"/><path d="M12 7c0-2 .5-3.500 2-5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
   </svg>
 
+  <link rel="preload" href="css/fuentes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/escenarios.css">
   <link rel="stylesheet" href="css/mascota.css">
   <link rel="stylesheet" href="css/juegos.css">
   <link rel="stylesheet" href="css/vestidor.css">
+  <link rel="stylesheet" href="css/pantallas.css">
 </head>
 <body>
   <div id="app-container">
-    <!-- Marca -->
-    <div class="brand-bar" aria-label="MiPetKawaii">
-      <span class="brand-heart" aria-hidden="true">💗</span>
-      <span class="brand-name">MiPetKawaii</span>
-    </div>
-
-    <!-- Barra Superior -->
+    <!-- Cabecera: marca, monedas y estadísticas -->
     <header class="top-bar">
-      <!-- Mismo orden y mismas columnas que la primera fila de botones:
-           hambre sobre Comer, felicidad sobre Medicina, energía sobre Dormir
-           y monedas sobre Juegos -->
-      <div class="stat-box"><svg class="ico ico-hambre" aria-hidden="true"><use href="#i-hambre"/></svg><span class="stat-val"><span id="hunger-count">100</span>%</span></div>
-      <div class="stat-box"><svg class="ico ico-felicidad" aria-hidden="true"><use href="#i-felicidad"/></svg><span class="stat-val"><span id="happy-count">100</span>%</span></div>
-      <div class="stat-box"><svg class="ico ico-energia" aria-hidden="true"><use href="#i-energia"/></svg><span class="stat-val"><span id="energy-count">100</span>%</span></div>
-      <div class="stat-box"><svg class="ico ico-moneda" aria-hidden="true"><use href="#i-moneda"/></svg><span id="coin-count">500</span></div>
+      <div class="brand-bar" aria-label="MiPetKawaii">
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec4"/><stop offset="1" stop-color="#ff5c9a"/></linearGradient></defs>
+          <circle cx="12" cy="12" r="6" fill="#ff7fb1"/><circle cx="36" cy="12" r="6" fill="#ff7fb1"/>
+          <circle cx="24" cy="26" r="18" fill="url(#logo-grad)"/>
+          <ellipse cx="17.500" cy="25" rx="2.600" ry="3.200" fill="#3d1466"/><ellipse cx="30.500" cy="25" rx="2.600" ry="3.200" fill="#3d1466"/>
+          <circle cx="18.300" cy="23.800" r="0.900" fill="#fff"/><circle cx="31.300" cy="23.800" r="0.900" fill="#fff"/>
+          <ellipse cx="13" cy="31" rx="3.200" ry="2" fill="#ff3d7f" opacity=".45"/><ellipse cx="35" cy="31" rx="3.200" ry="2" fill="#ff3d7f" opacity=".45"/>
+          <path d="M21 30.500q3 3 6 0" fill="none" stroke="#3d1466" stroke-width="1.800" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">MiPetKawaii</span>
+      </div>
+      <div class="stat-box stat-moneda"><svg class="ico ico-moneda" aria-hidden="true"><use href="#i-moneda"/></svg><span id="coin-count">500</span></div>
+      <div class="stats-fila">
+        <div class="stat-box"><svg class="ico ico-hambre" aria-hidden="true"><use href="#i-hambre"/></svg><span class="stat-val"><span id="hunger-count">100</span>%</span></div>
+        <div class="stat-box"><svg class="ico ico-felicidad" aria-hidden="true"><use href="#i-felicidad"/></svg><span class="stat-val"><span id="happy-count">100</span>%</span></div>
+        <div class="stat-box"><svg class="ico ico-energia" aria-hidden="true"><use href="#i-energia"/></svg><span class="stat-val"><span id="energy-count">100</span>%</span></div>
+      </div>
     </header>
 
     <!-- Globo de Pensamiento -->
@@ -111,38 +118,28 @@
       <div id="test-badge" class="test-badge" hidden>🧪 Modo prueba</div>
     </main>
 
-    <!-- Menú inferior en dos grupos: cuidar y jugar, personalizar -->
+    <!-- Dock inferior: Juegos al centro como acción principal -->
     <nav class="bottom-nav">
-      <div class="nav-grupo">
-        <span class="nav-grupo-titulo">Cuidar y jugar</span>
-        <div class="nav-grupo-botones">
-        <button class="nav-comer" data-action="comer">
-          <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-comer"/></svg></span>
-          <span class="btn-text">Comer</span>
-        </button>
-        <button class="nav-medicina" data-action="medicina">
-          <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-medicina"/></svg></span>
-          <span class="btn-text">Medicina</span>
-        </button>
-        <button class="nav-dormir" data-action="dormir">
-          <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-dormir"/></svg></span>
-          <span class="btn-text">Dormir</span>
-        </button>
-        <button class="nav-juegos" data-action="juegos">
-          <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-juegos"/></svg></span>
-          <span class="btn-text">Juegos</span>
-        </button>
-        </div>
-      </div>
-      <div class="nav-grupo">
-        <span class="nav-grupo-titulo">Personalizar</span>
-        <div class="nav-grupo-botones nav-una">
-          <button class="nav-personalizar" data-action="personalizar">
-            <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-mipet"/></svg></span>
-            <span class="btn-text">Personalizar</span>
-          </button>
-        </div>
-      </div>
+      <button class="nav-comer" data-action="comer">
+        <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-comer"/></svg></span>
+        <span class="btn-text">Comer</span>
+      </button>
+      <button class="nav-medicina" data-action="medicina">
+        <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-medicina"/></svg></span>
+        <span class="btn-text">Medicina</span>
+      </button>
+      <button class="nav-juegos" data-action="juegos">
+        <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-juegos"/></svg></span>
+        <span class="btn-text">Juegos</span>
+      </button>
+      <button class="nav-dormir" data-action="dormir">
+        <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-dormir"/></svg></span>
+        <span class="btn-text">Dormir</span>
+      </button>
+      <button class="nav-personalizar" data-action="personalizar">
+        <span class="btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-mipet"/></svg></span>
+        <span class="btn-text">Mi Pet</span>
+      </button>
     </nav>
 
     <!-- Panel del vestidor: reemplaza a la botonera mientras la mascota se prueba cosas -->

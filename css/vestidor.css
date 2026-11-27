@@ -157,7 +157,7 @@
 
 /* En el vestidor, el globo se corre a la izquierda y arriba para no tapar el espejo */
 #app-container.en-vestidor .thought-bubble {
-  top: 90px;
+  top: calc(var(--alto-cabecera) + 12px);
   left: 38%;
   max-width: 44%;
   padding: 6px 10px;

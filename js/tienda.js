@@ -165,45 +165,41 @@ export const Store = {
     const content = document.getElementById('modal-content');
     const tab = this.myPetTab;
     content.innerHTML = `
-      <div class="mypet-topbar">
       ${tituloPantalla('mipet', 'Mi Pet')}
-      <label class="mypet-name">Nombre
-        <input id="mypet-name" type="text" maxlength="14" placeholder="Luna" autocomplete="off">
-      </label>
-      </div>
-      <div class="mypet-cabecera">
-      <div id="mypet-preview" class="mypet-preview"></div>
-      <div class="mypet-datos">
-      <div class="glitter-intensity">
-        <label for="glitter-intensity">Brillantina <output id="glitter-intensity-value">${PetState.glitterIntensity}%</output></label>
-        <input id="glitter-intensity" type="range" min="0" max="100" value="${PetState.glitterIntensity}">
-      </div>
-      <button id="sonido-toggle" class="sonido-toggle" aria-pressed="${!AudioEffects.silenciado}"
-        aria-label="${AudioEffects.silenciado ? 'Sonido apagado, toca para encenderlo' : 'Sonido encendido, toca para apagarlo'}"
-        title="${AudioEffects.silenciado ? 'Sonido apagado' : 'Sonido encendido'}">
-        <svg class="sonido-icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/>
-          ${AudioEffects.silenciado
-            ? '<path d="M16 9l6 6M22 9l-6 6"/>'
-            : '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>'}
-        </svg>
-      </button>
-      </div>
-      </div>
-      <div class="store-tabs hub-tabs" role="tablist" aria-label="Secciones de Mi Pet">
-        <button class="store-tab ${tab === 'personaje' ? 'active' : ''}" data-tab="personaje">Personaje</button>
-        <button class="store-tab ${tab === 'cuerpo' ? 'active' : ''}" data-tab="cuerpo">Cuerpo</button>
-        <button class="store-tab ${tab === 'rasgos' ? 'active' : ''}" data-tab="rasgos">Rasgos</button>
-        <button class="store-tab ${tab === 'escenario' ? 'active' : ''}" data-tab="escenario">Escenario</button>
-        <button class="store-tab ${tab === 'tienda' ? 'active' : ''}" data-tab="tienda">Tienda</button>
-        <button class="store-tab ${tab === 'armario' ? 'active' : ''}" data-tab="armario">Armario</button>
+      <section class="mp-hero">
+        <div id="mypet-preview" class="mypet-preview mp-preview"></div>
+        <div class="mp-ficha">
+          <label class="mypet-name"><span class="mp-etiqueta">Nombre</span>
+            <input id="mypet-name" type="text" maxlength="14" placeholder="Luna" autocomplete="off">
+          </label>
+          <div class="glitter-intensity">
+            <label for="glitter-intensity"><span>Brillantina</span> <output id="glitter-intensity-value">${PetState.glitterIntensity}%</output></label>
+            <input id="glitter-intensity" type="range" min="0" max="100" value="${PetState.glitterIntensity}">
+          </div>
+          <button id="sonido-toggle" class="mp-sonido" aria-pressed="${!AudioEffects.silenciado}"
+            aria-label="${AudioEffects.silenciado ? 'Sonido apagado, toca para encenderlo' : 'Sonido encendido, toca para apagarlo'}"
+            title="${AudioEffects.silenciado ? 'Sonido apagado' : 'Sonido encendido'}">
+            <svg class="sonido-icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/>
+              ${AudioEffects.silenciado
+                ? '<path d="M16 9l6 6M22 9l-6 6"/>'
+                : '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>'}
+            </svg>
+            <span>Sonido</span>
+          </button>
+        </div>
+      </section>
+      <div class="mp-tabs" role="tablist" aria-label="Secciones de Mi Pet">
+        ${[['personaje', 'Personaje', 'mipet'], ['cuerpo', 'Cuerpo', 'felicidad'], ['rasgos', 'Rasgos', 'juego-parejas'],
+           ['escenario', 'Escenario', 'escenario'], ['tienda', 'Tienda', 'tienda'], ['armario', 'Armario', 'armario']]
+          .map(([id, texto, icono]) => `<button class="mp-tab ${tab === id ? 'active' : ''}" role="tab" aria-selected="${tab === id}" data-tab="${id}">${ico(icono)}<span>${texto}</span></button>`).join('')}
       </div>
       <div id="hub-contenido" class="hub-contenido">
       ${tab === 'cuerpo' ? this.renderPetCustomization() : tab === 'rasgos' ? this.renderTraits() : (tab === 'escenario' || tab === 'tienda' || tab === 'armario') ? '' : this.renderPersonaje()}
       </div>
       <p class="privacidad-enlace"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></p>
     `;
-    content.querySelectorAll('.store-tab').forEach(btn => {
+    content.querySelectorAll('.mp-tab').forEach(btn => {
       btn.onclick = () => { this.myPetTab = btn.dataset.tab; this.renderMyPet(); };
     });
     // Escenario, Tienda y Armario se dibujan dentro del mismo panel

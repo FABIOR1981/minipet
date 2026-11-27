@@ -1003,28 +1003,8 @@
   margin: 10px 6px 4px;
 }
 
-/* Mi Pet: interruptor de sonido, arriba del selector de pestañas */
-.sonido-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  margin: 2px 0 8px;
-  padding: 8px 12px;
-  border: 1px solid #eadcf7;
-  border-radius: 14px;
-  background: #ffffff;
-  color: #4a148c;
-  font: inherit;
-  cursor: pointer;
-  box-shadow: 0 3px 0 #ecdcf7;
-}
-.sonido-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 #ecdcf7; }
 .sonido-estado { font-weight: 700; font-size: 0.85rem; }
 .sonido-pista { font-size: 0.72rem; color: #7b1fa2; }
-.sonido-toggle[aria-pressed="false"] .sonido-estado { color: #8e8e93; }
-
 /* Mi Pet sin scroll: secciones más juntas */
 .pet-customization-panel .wardrobe-label { margin: 6px 4px 4px; }
 .pet-customization-panel .glitter-intensity { margin: 4px 6px 2px; }
@@ -1500,15 +1480,6 @@ body:has(.species-nube) .pet-shadow {
 }
 .pet-sprite.species-conejita .eye { width: 13px; height: 16px; border-radius: 50% 50% 45% 45%; }
 
-/* Interfaz: respuesta al pasar el mouse y transiciones suaves en
-   pestañas, opciones de rasgos y tarjetas */
-.store-tab,
-.trait-option,
-.item-card,
-.personaje-card {
-  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-.store-tab:hover:not(.active) { background: #fdf0ff; transform: translateY(-1px); }
 .trait-option:hover:not(.selected) { transform: translateY(-2px); border-color: #f8bbd9; }
 .item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(106, 27, 154, 0.12); }
 .personaje-card:hover { transform: translateY(-2px); }
@@ -1524,25 +1495,10 @@ body:has(.species-nube) .pet-shadow {
   clip-path: ellipse(44% 33% at 50% 60%);
 }
 
-/* Barra inferior en dos grupos: "Cuidar y jugar" y "Personalizar" */
-.bottom-nav { display: flex; flex-direction: column; gap: 8px; }
-.nav-grupo { display: flex; flex-direction: column; gap: 4px; }
-.nav-grupo-titulo {
-  padding-left: 6px;
-  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em;
-  text-transform: uppercase; color: #8e44ad;
-}
-.nav-grupo-botones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-
-/* Personalizar: un solo botón en la barra y pestañas del panel de Mi Pet */
-.nav-grupo-botones.nav-una { grid-template-columns: 1fr; }
-.hub-tabs { flex-wrap: wrap; }
-.hub-tabs .store-tab { flex: 1 1 28%; min-width: 0; }
 .hub-contenido { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 .hub-contenido > .grid-container { min-height: 0; }
 .hub-armario { text-align: center; padding: 18px 10px; }
 .hub-armario-texto { margin: 0 0 12px; color: #6a1b9a; font-weight: 700; font-size: 0.9rem; }
-.hub-armario-boton { width: auto; padding: 8px 18px; }
 .hub-armario-pie { padding: 8px 0 4px; text-align: center; }
 
 /* Estados de la mascota: el icono (💤, 💧, 🌡️) va en una insignia blanca
@@ -1569,18 +1525,6 @@ body:has(.species-nube) .pet-shadow {
 }
 .extra-prop:empty { display: none; }
 
-/* Estadísticas por nivel: el número cambia de color y el icono late cuando está bajo */
-.stat-box[data-nivel="medio"] .stat-val { color: #ef6c00; }
-.stat-box[data-nivel="bajo"] .stat-val { color: #d32f2f; }
-.stat-box[data-nivel="bajo"] .ico { animation: alertaStat 1.6s ease-in-out infinite; }
-@keyframes alertaStat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.18); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stat-box[data-nivel="bajo"] .ico { animation: none; }
-}
-
 /* Bienvenida: tarjeta con los personajes listos, que flotan suave */
 .bienvenida-card {
   width: min(88vw, 340px);
@@ -1602,13 +1546,6 @@ body:has(.species-nube) .pet-shadow {
 
 /* Cansada: el cuerpo se aplasta un poco hacia el piso */
 #pet.cansada { scale: 1.04 0.93; transform-origin: 50% 100%; }
-
-/* Tienda se distingue de Personalizar: pestaña activa en durazno */
-.store-tabs[aria-label="Categorías de la tienda"] .store-tab.active {
-  background: #ffb074;
-  border-color: #ffb074;
-  box-shadow: 0 2px 0 #f0954f;
-}
 
 /* Conejita: nariz y bigotes reemplazan al ":3" (no se cruzan con la boca) */
 .pet-sprite.species-conejita .mouth { color: transparent; }
@@ -1644,24 +1581,6 @@ body:has(.species-nube) .pet-shadow {
 .pet-sprite.species-conejita .pet-glitter { clip-path: none; border-radius: 0; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><circle cx='60' cy='74' r='38'/><ellipse cx='44' cy='26' rx='11' ry='28'/><ellipse cx='76' cy='26' rx='11' ry='28'/></g></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><circle cx='60' cy='74' r='38'/><ellipse cx='44' cy='26' rx='11' ry='28'/><ellipse cx='76' cy='26' rx='11' ry='28'/></g></svg>") center / 100% 100% no-repeat; }
 .pet-sprite.species-buho .pet-glitter { clip-path: none; border-radius: 0; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><ellipse cx='60' cy='70' rx='46' ry='44'/><path d='M30 46 L22 14 L46 38 Z'/><path d='M90 46 L98 14 L74 38 Z'/></g></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><ellipse cx='60' cy='70' rx='46' ry='44'/><path d='M30 46 L22 14 L46 38 Z'/><path d='M90 46 L98 14 L74 38 Z'/></g></svg>") center / 100% 100% no-repeat; }
 
-/* Pestaña "Tienda" del panel Mi Pet en durazno cuando está activa (se distingue de Personalizar) */
-.hub-tabs .store-tab[data-tab="tienda"].active {
-  background: #ffb074;
-  border-color: #ffb074;
-  box-shadow: 0 2px 0 #f0954f;
-}
-
-/* Más espacio para el escenario: menú y encabezado más compactos */
-.top-bar { padding-top: 4px; padding-bottom: 4px; }
-.top-bar .stat-box { padding-top: 3px; padding-bottom: 3px; }
-.bottom-nav { gap: 4px; }
-.nav-grupo { gap: 2px; }
-.nav-grupo-titulo { font-size: 10px; line-height: 1.1; }
-.nav-grupo-botones { gap: 6px; }
-.nav-grupo-botones button { min-height: 0; padding-top: 4px; padding-bottom: 4px; }
-.nav-grupo-botones .btn-icon { width: 30px; height: 30px; }
-.nav-grupo-botones.nav-una button { height: 54px; min-height: 0; }
-
 /* Dormida: el cuerpo se achata hacia el piso (sin tapar la animación de respiración) */
 .room.sleeping #pet { scale: 1.08 0.86; transform-origin: 50% 100%; }
 
@@ -1678,136 +1597,6 @@ body:has(.species-nube) .pet-shadow {
 .pet-sprite.species-conejita.forma-alt2 .pet-glitter { clip-path: none; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><circle cx='60' cy='76' r='36'/><path d='M36 52 C30 40 32 26 40 22 C48 20 52 40 52 56 Z'/><path d='M84 52 C90 40 88 26 80 22 C72 20 68 40 68 56 Z'/></g></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><circle cx='60' cy='76' r='36'/><path d='M36 52 C30 40 32 26 40 22 C48 20 52 40 52 56 Z'/><path d='M84 52 C90 40 88 26 80 22 C72 20 68 40 68 56 Z'/></g></svg>") center / 100% 100% no-repeat; }
 .pet-sprite.species-buho.forma-alt2 .pet-glitter { clip-path: none; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><ellipse cx='60' cy='64' rx='40' ry='50'/><path d='M34 22 L40 6 L50 20 Z'/><path d='M86 22 L80 6 L70 20 Z'/></g></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><ellipse cx='60' cy='64' rx='40' ry='50'/><path d='M34 22 L40 6 L50 20 Z'/><path d='M86 22 L80 6 L70 20 Z'/></g></svg>") center / 100% 100% no-repeat; }
 .pet-sprite.species-nube.forma-alt2 .pet-glitter { clip-path: none; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><circle cx='60' cy='30' r='24'/><circle cx='40' cy='54' r='18'/><circle cx='80' cy='54' r='18'/><rect x='24' y='50' width='72' height='40' rx='20'/></g></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'><g fill='black' stroke='black' stroke-width='8' stroke-linejoin='round'><circle cx='60' cy='30' r='24'/><circle cx='40' cy='54' r='18'/><circle cx='80' cy='54' r='18'/><rect x='24' y='50' width='72' height='40' rx='20'/></g></svg>") center / 100% 100% no-repeat; }
-
-/* Categorías de la tienda en lila: el naranja queda solo para la pestaña Tienda */
-.store-tabs[aria-label="Categorías de la tienda"] .store-tab.active {
-  background: #c9a7ff;
-  border-color: #c9a7ff;
-  box-shadow: 0 2px 0 #a57ee8;
-}
-.hub-tabs .store-tab[data-tab="tienda"].active,
-.store-tabs[aria-label="Categorías de la tienda"] .store-tab.active { color: #4a148c; }
-
-/* ===== Propuesta Mi Pet (vista previa) ===== */
-/* Una sola fila de pestañas desplazable */
-.hub-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
-.hub-tabs::-webkit-scrollbar { display: none; }
-.hub-tabs .store-tab { flex: 0 0 auto; }
-/* Un solo color de acento: el rosa de la marca */
-.hub-tabs .store-tab.active,
-.store-tabs[aria-label="Categorías de la tienda"] .store-tab.active {
-  background: #ff7fa8; border-color: #ff7fa8; color: #fff; box-shadow: 0 2px 0 #e35d8a;
-}
-/* Mascota protagonista */
-.mypet-preview { width: 150px; height: 150px; }
-/* Interruptor visible en el sonido */
-.sonido-toggle { position: relative; padding-right: 58px; }
-.sonido-toggle::after {
-  content: ''; position: absolute; right: 12px; top: 50%; translate: 0 -50%;
-  width: 36px; height: 20px; border-radius: 10px; background: #d9c6ea; transition: background .2s;
-}
-.sonido-toggle::before {
-  content: ''; position: absolute; right: 14px; top: 50%; translate: 0 -50%; z-index: 1;
-  width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: right .2s;
-}
-.sonido-toggle[aria-pressed="true"]::after { background: #ff7fa8; }
-.sonido-toggle[aria-pressed="true"]::before { right: 14px; }
-.mypet-cabecera .mypet-preview { width: 140px; height: 140px; }
-
-/* Mi Pet compacto: cerrar solo con el ícono, nombre sin etiqueta visible y sonido en una pastilla chica */
-body:has(.mypet-cabecera) .close-btn { font-size: 0; padding: 10px; min-width: 0; gap: 0; }
-body:has(.mypet-cabecera) .close-btn .ico { width: 18px; height: 18px; }
-.mypet-cabecera .mypet-name { font-size: 0; }
-.mypet-cabecera .mypet-name input { height: 36px; font-size: 16px; }
-.mypet-cabecera .sonido-toggle { width: auto; display: inline-flex; align-items: center; padding: 5px 12px 5px 12px; font-size: 13px; gap: 6px; }
-.mypet-cabecera .sonido-toggle .sonido-estado { font-size: 13px; }
-.mypet-cabecera .sonido-toggle::after, .mypet-cabecera .sonido-toggle::before { position: static; translate: none; }
-.mypet-cabecera .sonido-toggle { white-space: nowrap; }
-.mypet-cabecera .sonido-toggle::before { display: none; }
-.mypet-cabecera .sonido-toggle::after { display: inline-block; flex: 0 0 auto; width: 36px; height: 20px; border-radius: 10px; background: #d9c6ea; }
-.mypet-cabecera .sonido-toggle[aria-pressed="true"]::after { background: #ff7fa8; }
-
-/* Mi Pet: distribución ordenada. Cerrar en la esquina del título, sin hueco arriba de la cabecera */
-body:has(.mypet-cabecera) .close-btn { position: absolute; top: 12px; right: 12px; z-index: 2; }
-body:has(.mypet-cabecera) .titulo-pantalla { margin-bottom: 0; }
-.mypet-cabecera { margin-top: 2px; grid-template-columns: 0.8fr 1.2fr; gap: 10px; }
-.mypet-cabecera .mypet-preview { height: 130px; width: 130px; padding: 0; justify-self: center; }
-.mypet-cabecera .mypet-datos { display: flex; flex-direction: column; gap: 8px; }
-.mypet-cabecera { margin-top: -10px; }
-
-/* Propuesta Mi Pet, segunda vuelta: interruptor de sonido completo y pestañas con desvanecido al borde */
-.mypet-cabecera .sonido-toggle::after {
-  width: 40px; height: 22px; border-radius: 11px;
-  background:
-    radial-gradient(circle 8px at right 11px center, #fff 98%, transparent),
-    #d9c6ea;
-}
-.mypet-cabecera .sonido-toggle[aria-pressed="true"]::after {
-  background:
-    radial-gradient(circle 8px at right 11px center, #fff 98%, transparent),
-    #ff7fa8;
-}
-.mypet-cabecera .sonido-toggle[aria-pressed="false"]::after {
-  background:
-    radial-gradient(circle 8px at left 11px center, #fff 98%, transparent),
-    #d9c6ea;
-}
-.hub-tabs {
-  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
-          mask-image: linear-gradient(to right, #000 88%, transparent);
-  padding-right: 24px;
-}
-
-/* Mi Pet: título a la izquierda, X en el extremo derecho, nombre a la derecha bajo la X */
-body:has(.mypet-cabecera) .titulo-pantalla { justify-content: flex-start; padding-left: 4px; margin-top: 2px; }
-body:has(.mypet-cabecera) .close-btn { top: 10px; right: 10px; }
-.mypet-cabecera .mypet-datos { align-self: center; }
-
-/* Mi Pet: barra superior con título, nombre y X en una sola fila */
-.mypet-topbar { display: flex; align-items: center; gap: 8px; padding-right: 56px; margin-bottom: 6px; }
-.mypet-topbar .titulo-pantalla { margin: 0; flex: 0 0 auto; }
-.mypet-topbar .mypet-name { flex: 1 1 auto; min-width: 0; font-size: 0; }
-.mypet-topbar .mypet-name input { width: 100%; box-sizing: border-box; height: 36px; font-size: 16px; }
-.mypet-cabecera { margin-top: 0; }
-.mypet-cabecera .sonido-toggle { margin-left: auto; }
-/* Alineación: la X centrada con el título y el campo de nombre; preview un poco más bajo */
-body:has(.mypet-cabecera) .close-btn { top: 27px; right: 10px; }
-.mypet-cabecera .mypet-preview { height: 120px; width: 120px; }
-
-/* Sonido: botón circular con ícono de altavoz (activo en rosa, apagado en gris) */
-.mypet-cabecera .sonido-toggle {
-  width: 46px; height: 46px; padding: 0; margin: 0 auto;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; background: #fff; color: #ff7fa8;
-  border: 2px solid #ead8f5; box-shadow: 0 2px 0 #e6d3f2;
-}
-.mypet-cabecera .sonido-toggle::before, .mypet-cabecera .sonido-toggle::after { display: none; }
-.mypet-cabecera .sonido-toggle[aria-pressed="false"] { color: #9a8aaa; }
-.mypet-cabecera .sonido-icono { width: 24px; height: 24px; }
-.mypet-cabecera .sonido-toggle .sonido-estado { display: none; }
-
-/* Brillantina bajo el altavoz, dentro de la cabecera */
-.mypet-cabecera .glitter-intensity { width: 100%; margin: 0; }
-.mypet-cabecera .glitter-intensity label { font-size: 12px; }
-.mypet-cabecera .glitter-intensity input[type="range"] { width: 100%; }
-/* Mascota de la cabecera centrada con el altavoz (solo en la vista previa de Mi Pet) */
-.mypet-cabecera .mypet-preview .pet-sprite { translate: 0 -25px; }
-/* Mascota de la cabecera: centrada en su vista previa y a la altura del altavoz */
-.mypet-cabecera .mypet-preview { position: relative; }
-.mypet-cabecera .mypet-preview .pet-sprite { top: 50%; left: 50%; translate: -50% calc(-50% - 26px); }
-/* Pestañas de Mi Pet: dos renglones de tres, sin desplazamiento horizontal */
-.hub-tabs {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-  overflow: visible; flex-wrap: wrap;
-  -webkit-mask-image: none; mask-image: none; padding-right: 0;
-}
-.hub-tabs .store-tab { flex: initial; min-width: 0; }
-
-/* Mi Pet: el encabezado y las pestañas quedan fijos; solo se desplaza la lista de personajes/artículos */
-body:has(.mypet-cabecera) .modal { overflow: hidden; }
-body:has(.mypet-cabecera) #modal-content { overflow: hidden; }
-body:has(.mypet-cabecera) .hub-contenido { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-body:has(.mypet-cabecera) .privacidad-enlace { flex: 0 0 auto; margin: 6px 0 0; }
 
 /* Bocas dibujadas en SVG (cada especie tiene su juego) */
 .mouth svg.boca-svg { width: 26px; height: 15px; display: block; margin: 0 auto; overflow: visible; }

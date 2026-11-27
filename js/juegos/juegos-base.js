@@ -162,10 +162,10 @@ export const Minigames = {
     this.cancelCountdown();
     const content = document.getElementById('modal-content');
     content.innerHTML = `
-      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:260px;">
+      <div class="cuenta-escena">
         <div id="countdown-pet" class="countdown-pet"></div>
-        <div id="countdown-num" class="kawaii-countdown">3</div>
-        <p id="countdown-sub" style="font-weight:bold; color:#ab47bc; margin-top:10px;">¡Prepárate! ✨</p>
+        <div class="cuenta-aro"><div id="countdown-num" class="kawaii-countdown">3</div></div>
+        <p id="countdown-sub" class="cuenta-sub">¡Prepárate!</p>
       </div>
     `;
 
@@ -196,9 +196,9 @@ export const Minigames = {
         numEl.style.animation = 'popNum 0.6s ease-out';
         AudioEffects.playTone(523 + (3 - count) * 100, 'sine', 0.15);
       } else if (count === 0) {
-        numEl.innerText = '¡A JUGAR! 🌸';
-        numEl.style.fontSize = '2rem';
-        subEl.innerText = '✨ Diviértete ✨';
+        numEl.innerText = '¡A JUGAR!';
+        numEl.classList.add('cuenta-ya');
+        subEl.innerText = 'Diviértete';
         AudioEffects.playTone(880, 'triangle', 0.3);
       } else {
         this.cancelCountdown();
