@@ -134,6 +134,36 @@ body {
   color: var(--tinta-media);
 }
 
+.cabecera-derecha { display: flex; align-items: center; gap: 8px; }
+
+.btn-metas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--lila-500);
+  box-shadow: var(--sombra-1), 0 3px 0 var(--lila-100);
+  transition: transform 0.15s;
+}
+.btn-metas:active { transform: translateY(2px) scale(0.95); }
+.btn-metas .ico { width: 22px; height: 22px; }
+.btn-metas.con-premio { color: var(--oro); animation: alertaStat 1.4s ease-in-out infinite; }
+.btn-metas.con-premio::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rosa);
+  border: 2px solid var(--blanco);
+}
+
 .stats-fila {
   grid-column: 1 / -1;
   display: grid;

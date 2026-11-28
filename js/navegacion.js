@@ -1,6 +1,7 @@
 import { Minigames } from './juegos/juegos-base.js';
 import { Store } from './tienda.js';
 import { Vestidor } from './vestidor.js';
+import { Metas } from './metas.js';
 // Cambio entre ventanas (modales) de la app
 export function switchTab(tab) {
   Minigames.forceExitIfActive();
@@ -15,6 +16,8 @@ export function switchTab(tab) {
     Store.renderScenery();
   } else if (tab === 'my-pet') {
     Store.renderMyPet();
+  } else if (tab === 'goals') {
+    Metas.render();
   } else if (tab === 'minigames') {
     Minigames.renderMenu();
   }

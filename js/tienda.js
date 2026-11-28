@@ -424,6 +424,7 @@ export const Store = {
       AudioEffects.playCoin();
       PetState.saveData();
       PetState.updateUI();
+      document.dispatchEvent?.(new CustomEvent('metas:evento', { detail: 'comprar' }));
       this.renderStore(this.storeCategory);
     } else if (item && PetState.coins < item.price) {
       const faltan = item.price - PetState.coins;

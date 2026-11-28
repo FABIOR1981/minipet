@@ -112,6 +112,7 @@ export const PetState = {
     this.updateUI();
     this.showEating();
     this.floatText(`+${this.hunger - before}`, 'hambre');
+    document.dispatchEvent?.(new CustomEvent('metas:evento', { detail: 'comer' }));
     this.showDialogue(`${Staff.nombreDe(this.petSpecies, 'cuidados')}: ¡Buen provecho!`);
   },
 
@@ -144,6 +145,7 @@ export const PetState = {
     if (petEl) petEl.classList.remove('walking');
 
     if (this.isSleeping) {
+      document.dispatchEvent?.(new CustomEvent('metas:evento', { detail: 'dormir' }));
       AudioEffects.playTone(300, 'sine', 0.3);
     }
     this.saveData();
@@ -253,6 +255,7 @@ export const PetState = {
     };
     this.looks.push(look);
     if (this.looks.length > 6) this.looks.shift();
+    document.dispatchEvent?.(new CustomEvent('metas:evento', { detail: 'look' }));
     AudioEffects.playCoin();
     this.saveData();
   },

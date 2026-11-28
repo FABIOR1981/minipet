@@ -19,6 +19,7 @@ import './particulas.js';
 import './sonidos.js';
 import { Store } from './tienda.js';
 import { RegaloDiario } from './regalo-diario.js';
+import { Metas } from './metas.js';
 import { Avisos } from './avisos.js';
 import { PetState } from './mascota-estado.js';
 import { closeModal, switchTab } from './navegacion.js';
@@ -28,6 +29,7 @@ import { Minigames } from './juegos/juegos-base.js';
 // Inicialización del Juego y Registro del Service Worker PWA
 document.addEventListener('DOMContentLoaded', () => {
   PetState.init();
+  Metas.iniciar();
   RegaloDiario.iniciar(mostrarBienvenida());
   registerServiceWorker();
 });
@@ -121,6 +123,7 @@ const ACCIONES = {
   'personalizar': () => switchTab('my-pet'),
   'escenario': () => switchTab('scenery'),
   'tienda': () => switchTab('store'),
+  'metas': () => switchTab('goals'),
   'vestidor-cerrar': () => Vestidor.close(),
   'vestidor-guardar-look': () => Vestidor.saveLook(),
   'cerrar-modal': () => closeModal(),

@@ -253,3 +253,48 @@ body:has(.mp-hero) .titulo-pantalla { align-self: flex-start; }
   box-shadow: 0 3px 0 #f3d27a;
   transform: translateY(-3px);
 }
+
+/* ---------- Metas y logros ---------- */
+.metas-lista { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 4px 12px; }
+.metas-lista ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.metas-seccion {
+  margin: 14px 0 8px 4px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radio-m);
+  background: #fff;
+  border: 2px solid var(--lila-100);
+  box-shadow: var(--sombra-1), 0 3px 0 var(--lila-100);
+}
+.meta.cobrada { opacity: 0.6; background: var(--lila-50); }
+.meta-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.meta-texto { font-weight: 800; font-size: 0.86rem; color: var(--tinta); }
+.meta-barra { height: 6px; border-radius: 6px; background: var(--lila-100); overflow: hidden; }
+.meta-barra span { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #ff8ab4, var(--rosa)); transition: width 0.4s; }
+.meta-cuenta { font-family: var(--fuente-titulo); font-size: 0.7rem; color: var(--tinta-suave); }
+.meta-premio, .meta-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #fff3d6;
+  color: #8a5500;
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.meta-premio .ico { width: 14px; height: 14px; color: var(--oro); }
+.meta-estado.hecha { background: #e6f6e8; color: #2e7d32; }
+.meta-estado .ico { width: 16px; height: 16px; }
+.meta-cobrar { width: auto; padding: 8px 14px; background: linear-gradient(180deg, #ff8ab4 0%, var(--rosa) 100%); box-shadow: 0 3px 0 var(--rosa-osc); }

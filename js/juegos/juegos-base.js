@@ -213,6 +213,7 @@ export const Minigames = {
     // El juego terminó de forma natural: ya no hay nada que cobrar al salir
     this.inProgress = false;
     this.exitHandler = null;
+    document.dispatchEvent?.(new CustomEvent('metas:evento', { detail: 'jugar' }));
 
     const content = document.getElementById('modal-content');
     content.innerHTML = `
