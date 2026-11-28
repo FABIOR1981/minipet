@@ -1726,3 +1726,37 @@ body:has(.species-nube) .pet-shadow {
 .pet-sprite.species-conejita.forma-alt::before { -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 128.4'><path d='M50 40 C42 22 24 16 16 30 C10 42 12 62 19 72 C25 76 29 68 32 60 C35 51 45 49 55 44 Z' fill='white'/><path d='M70 40 C78 22 96 16 104 30 C110 42 108 62 101 72 C95 76 91 68 88 60 C85 51 75 49 65 44 Z' fill='white'/><circle cx='60' cy='66' r='32' fill='white' stroke='black' stroke-width='6'/><g fill='white'><ellipse cx='48.0' cy='97.0' rx='9.5' ry='5.5'/><ellipse cx='72.0' cy='97.0' rx='9.5' ry='5.5'/></g></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 128.4'><path d='M50 40 C42 22 24 16 16 30 C10 42 12 62 19 72 C25 76 29 68 32 60 C35 51 45 49 55 44 Z' fill='white'/><path d='M70 40 C78 22 96 16 104 30 C110 42 108 62 101 72 C95 76 91 68 88 60 C85 51 75 49 65 44 Z' fill='white'/><circle cx='60' cy='66' r='32' fill='white' stroke='black' stroke-width='6'/><g fill='white'><ellipse cx='48.0' cy='97.0' rx='9.5' ry='5.5'/><ellipse cx='72.0' cy='97.0' rx='9.5' ry='5.5'/></g></svg>") center / 100% 100% no-repeat; mask-mode: luminance; -webkit-mask-mode: luminance; }
 .pet-sprite.species-conejita.forma-alt .pet-glitter { clip-path: none; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 128.4'><path d='M50 40 C42 22 24 16 16 30 C10 42 12 62 19 72 C25 76 29 68 32 60 C35 51 45 49 55 44 Z' fill='black' stroke='black' stroke-width='4' stroke-linejoin='round'/><path d='M70 40 C78 22 96 16 104 30 C110 42 108 62 101 72 C95 76 91 68 88 60 C85 51 75 49 65 44 Z' fill='black' stroke='black' stroke-width='4' stroke-linejoin='round'/><circle cx='60' cy='66' r='34' fill='black'/><g fill='black' stroke='black' stroke-width='6' stroke-linejoin='round'><ellipse cx='48.0' cy='97.0' rx='8.5' ry='4.5'/><ellipse cx='72.0' cy='97.0' rx='8.5' ry='4.5'/></g></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 128.4'><path d='M50 40 C42 22 24 16 16 30 C10 42 12 62 19 72 C25 76 29 68 32 60 C35 51 45 49 55 44 Z' fill='black' stroke='black' stroke-width='4' stroke-linejoin='round'/><path d='M70 40 C78 22 96 16 104 30 C110 42 108 62 101 72 C95 76 91 68 88 60 C85 51 75 49 65 44 Z' fill='black' stroke='black' stroke-width='4' stroke-linejoin='round'/><circle cx='60' cy='66' r='34' fill='black'/><g fill='black' stroke='black' stroke-width='6' stroke-linejoin='round'><ellipse cx='48.0' cy='97.0' rx='8.5' ry='4.5'/><ellipse cx='72.0' cy='97.0' rx='8.5' ry='4.5'/></g></svg>") center / 100% 100% no-repeat; }
 .pet-sprite.species-conejita.forma-alt::after { display: block; inset: 0 0 -7% 0; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 128.4'><path d='M40 38 C35 29 28 27 24 34 C21 41 22 52 25 58 C28 55 30 51 33 47 C35 44 38 41 41 39 Z' fill='%23ffb3d9' opacity='0.9'/><path d='M80 38 C85 29 92 27 96 34 C99 41 98 52 95 58 C92 55 90 51 87 47 C85 44 82 41 79 39 Z' fill='%23ffb3d9' opacity='0.9'/></svg>") center / 100% 100% no-repeat; }
+
+/* Mochi: más volumen (brillo, contorno y pies); las otras formas conservan su silueta */
+.pet-sprite.species-mochi {
+  background-image:
+    radial-gradient(ellipse 34% 20% at 33% 20%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.36) 0, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, rgba(74, 20, 140, 0.14) 100%);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, currentColor 62%, #4a148c),
+    inset -8px -12px 18px rgba(160, 40, 110, 0.18),
+    inset 5px 7px 12px rgba(255, 255, 255, 0.5),
+    0 10px 18px rgba(74, 20, 140, 0.2);
+}
+.pet-sprite.species-mochi.shape-circle::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -6px;
+  height: 16px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 12px 7px at 26% 50%, color-mix(in srgb, currentColor 80%, #4a148c) 96%, transparent),
+    radial-gradient(ellipse 12px 7px at 74% 50%, color-mix(in srgb, currentColor 80%, #4a148c) 96%, transparent);
+}
+#pet.species-mochi { animation: mochiRespira 2.6s ease-in-out infinite; }
+@keyframes mochiRespira {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pet.species-mochi { animation: none; }
+}

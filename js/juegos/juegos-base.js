@@ -23,24 +23,65 @@ const PAISAJES = {
 
 // Nube de tres óvalos
 function dibujarNube(ctx, x, y, s) {
-  ctx.beginPath();
-  ctx.ellipse(x, y, 26 * s, 12 * s, 0, 0, Math.PI * 2);
-  ctx.ellipse(x - 14 * s, y - 6 * s, 13 * s, 11 * s, 0, 0, Math.PI * 2);
-  ctx.ellipse(x + 8 * s, y - 10 * s, 16 * s, 13 * s, 0, 0, Math.PI * 2);
+  const forma = (dy) => {
+    ctx.beginPath();
+    ctx.ellipse(x, y + dy, 26 * s, 12 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(x - 14 * s, y - 6 * s + dy, 13 * s, 11 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 8 * s, y - 10 * s + dy, 16 * s, 13 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  // Sombra suave debajo para darle volumen
+  ctx.fillStyle = 'rgba(150, 120, 210, 0.16)';
+  forma(4 * s);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+  forma(0);
+}
+
+// Colina con tres lomas y un brillo arriba; `fase` alterna la onda entre capas
+function dibujarColina(ctx, W, y, amplitud, color, fase = 1) {
+  const a = amplitud * fase;
+  const trazar = () => {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(W * 0.18, y - a * 1.8, W * 0.34, y + a, W * 0.52, y - a * 0.2);
+    ctx.bezierCurveTo(W * 0.7, y - a * 1.4, W * 0.88, y + a * 0.8, W, y - a * 0.5);
+    ctx.lineTo(W, y + 90);
+    ctx.lineTo(0, y + 90);
+    ctx.closePath();
+  };
+  trazar();
+  ctx.fillStyle = color;
+  ctx.fill();
+  const brillo = ctx.createLinearGradient(0, y - amplitud * 2, 0, y + 50);
+  brillo.addColorStop(0, 'rgba(255, 255, 255, 0.4)');
+  brillo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  trazar();
+  ctx.fillStyle = brillo;
   ctx.fill();
 }
 
-// Colina ondulada desde y hasta el piso
-function dibujarColina(ctx, W, y, amplitud, color) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(0, y);
-  ctx.quadraticCurveTo(W * 0.25, y - amplitud, W * 0.5, y);
-  ctx.quadraticCurveTo(W * 0.75, y + amplitud, W, y);
-  ctx.lineTo(W, y + 60);
-  ctx.lineTo(0, y + 60);
-  ctx.closePath();
-  ctx.fill();
+// Matas de pasto y florcitas sobre el piso
+function dibujarPasto(ctx, W, y, color, flor) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  for (let x = 14, k = 0; x < W; x += 34, k++) {
+    const yy = y + 12 + (k % 2) * 8;
+    ctx.beginPath();
+    ctx.moveTo(x - 4, yy);
+    ctx.quadraticCurveTo(x - 3, yy - 6, x - 6, yy - 9);
+    ctx.moveTo(x, yy);
+    ctx.lineTo(x, yy - 10);
+    ctx.moveTo(x + 4, yy);
+    ctx.quadraticCurveTo(x + 3, yy - 6, x + 6, yy - 9);
+    ctx.stroke();
+    if (k % 3 === 1) {
+      ctx.fillStyle = flor;
+      ctx.beginPath();
+      ctx.arc(x + 14, yy - 4, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 }
 
 export const Minigames = {
@@ -336,30 +377,54 @@ export const Minigames = {
     ctx.fillStyle = cielo;
     ctx.fillRect(0, 0, W, H);
 
-    // Luz suave del sol
-    ctx.globalAlpha = 0.55;
+    // Sol con halo
+    const sx = W * 0.82;
+    const sy = H * 0.13;
+    const halo = ctx.createRadialGradient(sx, sy, 6, sx, sy, 84);
+    halo.addColorStop(0, T.luz);
+    halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.globalAlpha = 0.85;
+    ctx.fillStyle = halo;
+    ctx.fillRect(sx - 90, sy - 90, 180, 180);
+    ctx.globalAlpha = 0.95;
     ctx.fillStyle = T.luz;
     ctx.beginPath();
-    ctx.arc(W * 0.82, H * 0.13, 30, 0, Math.PI * 2);
+    ctx.arc(sx, sy, 20, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
 
     // Nubes que derivan despacio
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
     T.nubes.forEach((n) => {
       const x = ((n.x + t * n.v) % (W + 120)) - 60;
       dibujarNube(ctx, x, H * n.y, n.s);
     });
 
-    // Colinas de fondo y de frente
-    dibujarColina(ctx, W, H - 96, 14, T.colinaFondo);
-    dibujarColina(ctx, W, H - 64, 10, T.colinaFrente);
+    // Luces que suben despacio (bokeh)
+    ctx.fillStyle = '#ffffff';
+    for (let i = 0; i < 9; i++) {
+      const x = ((i * 67 + 13) % W) + Math.sin(t * 0.5 + i) * 10;
+      const y = H - ((t * (6 + (i % 3) * 3) + i * 83) % H);
+      ctx.globalAlpha = 0.16 + 0.1 * Math.sin(t + i);
+      ctx.beginPath();
+      ctx.arc(x, y, 5 + (i % 3) * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
 
-    // Piso con borde
-    ctx.fillStyle = T.suelo;
+    // Tres capas de colinas, de la más lejana a la más cercana
+    dibujarColina(ctx, W, H - 118, 12, T.colinaFondo, -1);
+    dibujarColina(ctx, W, H - 92, 14, T.colinaFondo, 1);
+    dibujarColina(ctx, W, H - 62, 10, T.colinaFrente, -1);
+
+    // Piso con degradado, borde con luz y pasto
+    const suelo = ctx.createLinearGradient(0, H - 30, 0, H);
+    suelo.addColorStop(0, T.suelo);
+    suelo.addColorStop(1, T.sueloBorde);
+    ctx.fillStyle = suelo;
     ctx.fillRect(0, H - 30, W, 30);
-    ctx.fillStyle = T.sueloBorde;
-    ctx.fillRect(0, H - 30, W, 3);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.fillRect(0, H - 30, W, 2);
+    dibujarPasto(ctx, W, H - 30, T.sueloBorde, '#ffffff');
 
     // Destellos que titilan
     ctx.fillStyle = T.destello;
@@ -372,6 +437,13 @@ export const Minigames = {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+
+    // Viñeta suave para enfocar el centro
+    const vineta = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.max(W, H) * 0.75);
+    vineta.addColorStop(0, 'rgba(120, 80, 170, 0)');
+    vineta.addColorStop(1, 'rgba(150, 100, 190, 0.07)');
+    ctx.fillStyle = vineta;
+    ctx.fillRect(0, 0, W, H);
   },
 
   // Chispas que salen del centro del escenario al acertar (y un texto que sube).
