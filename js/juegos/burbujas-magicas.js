@@ -38,7 +38,7 @@ Object.assign(Minigames, {
       }, 1000);
 
       const handleTouchBubble = (e) => {
-        if (e) e.preventDefault();
+        if (e && e.cancelable) e.preventDefault();
         const rect = canvas.getBoundingClientRect();
         const scale = Minigames.getCanvasScale(canvas);
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;

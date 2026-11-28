@@ -28,7 +28,7 @@ Object.assign(Minigames, {
       let gameOver = false;
 
       const dropLayer = (e) => {
-        if (e) e.preventDefault();
+        if (e && e.cancelable) e.preventDefault();
         if (gameOver) return;
         const prev = layers[layers.length - 1];
         const diff = currentX - prev.x;
