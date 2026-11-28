@@ -219,3 +219,37 @@ body:has(.mp-hero) .titulo-pantalla { align-self: flex-start; }
   font-family: var(--fuente-titulo);
   font-weight: 500;
 }
+
+/* ---------- Regalo diario ---------- */
+.regalo-caja { max-width: 340px; }
+.regalo-lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 100%;
+  margin: 6px 0 4px;
+}
+.regalo-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: var(--lila-50);
+  border: 2px solid var(--lila-100);
+  color: var(--tinta-suave);
+  font-family: var(--fuente-titulo);
+  font-size: 0.7rem;
+}
+.regalo-dia .ico { width: 16px; height: 16px; color: var(--oro); }
+.regalo-num { font-size: 0.62rem; font-weight: 500; }
+.regalo-monto { font-weight: 600; color: var(--tinta-media); }
+.regalo-dia.hecho { opacity: 0.55; background: #e6f6e8; border-color: #bfe3c3; }
+.regalo-dia.hoy {
+  background: linear-gradient(180deg, #fff8e1 0%, #ffecb3 100%);
+  border-color: var(--oro);
+  box-shadow: 0 3px 0 #f3d27a;
+  transform: translateY(-3px);
+}

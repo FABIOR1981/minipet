@@ -18,6 +18,7 @@ import './mascota-visual.js';
 import './particulas.js';
 import './sonidos.js';
 import { Store } from './tienda.js';
+import { RegaloDiario } from './regalo-diario.js';
 import { Avisos } from './avisos.js';
 import { PetState } from './mascota-estado.js';
 import { closeModal, switchTab } from './navegacion.js';
@@ -27,7 +28,7 @@ import { Minigames } from './juegos/juegos-base.js';
 // Inicialización del Juego y Registro del Service Worker PWA
 document.addEventListener('DOMContentLoaded', () => {
   PetState.init();
-  mostrarBienvenida();
+  RegaloDiario.iniciar(mostrarBienvenida());
   registerServiceWorker();
 });
 
@@ -35,12 +36,13 @@ document.addEventListener('DOMContentLoaded', () => {
 function mostrarBienvenida() {
   const CLAVE = 'mipetkawaii-bienvenida-v1';
   try {
-    if (localStorage.getItem(CLAVE)) return;
+    if (localStorage.getItem(CLAVE)) return false;
     localStorage.setItem(CLAVE, '1');
   } catch (e) {
-    return; // sin localStorage no hay forma de recordar: mejor no molestar
+    return false; // sin localStorage no hay forma de recordar: mejor no molestar
   }
   setTimeout(mostrarTarjetaBienvenida, 600);
+  return true;
 }
 
 // Tarjeta de bienvenida: los dos personajes listos flotan y se elige desde ahí

@@ -12,7 +12,7 @@ Object.assign(Minigames, {
       const content = document.getElementById('modal-content');
       const best = Minigames.getBestScore('catch');
       content.innerHTML = `
-        <h3 class="game-title">🎈 Atrapa Dulces</h3>
+        <h3 class="game-title">🍬 Atrapa Dulces</h3>
         ${Minigames.renderHUD('🍬', best)}
         <div class="game-stage">
           <canvas id="gameCanvas"></canvas>

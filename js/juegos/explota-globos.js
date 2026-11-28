@@ -11,7 +11,7 @@ Object.assign(Minigames, {
       const content = document.getElementById('modal-content');
       const best = Minigames.getBestScore('pop');
       content.innerHTML = `
-        ${Minigames.renderHeader('🌸 Explotar Globos', Minigames.renderHUD('🎈', best, 20))}
+        ${Minigames.renderHeader('🎈 Explotar Globos', Minigames.renderHUD('🎈', best, 20))}
         <div class="game-stage">
           <canvas id="popCanvas"></canvas>
         </div>
