@@ -188,6 +188,10 @@ export const Minigames = {
         <span class="game-emoji tinte-comer"><svg class="ico" aria-hidden="true"><use href="#i-juego-heladeria"/></svg></span>
         <span class="card-title">Heladería</span>
       </div>
+      <div class="item-card tocable" role="button" tabindex="0" data-juego="startWordSearchGame">
+        <span class="game-emoji tinte-escenario"><svg class="ico" aria-hidden="true"><use href="#i-juego-sopa"/></svg></span>
+        <span class="card-title">Sopa de Letras</span>
+      </div>
       <div class="item-card tocable" role="button" tabindex="0" data-juego="startFoodGame">
         <span class="game-emoji tinte-medicina"><svg class="ico" aria-hidden="true"><use href="#i-juego-comida"/></svg></span>
         <span class="card-title">Lluvia de Comida</span>
@@ -200,7 +204,7 @@ export const Minigames = {
   });
   content.querySelector('#ayuda-juegos').onclick = () => {
     Avisos.aviso(
-      'Cada minijuego da monedas para la Tienda. En Atrapa Dulces y Lluvia de Comida, arrastrá el dedo o usá las flechas. En el Runner, tocá la pantalla o presioná Espacio para saltar: tocá dos veces para hacer doble salto. En Palabras, adiviná la palabra de 5 letras en 6 intentos: verde es letra bien ubicada y naranja, letra en otro lugar. En la Heladería, armá el helado del cliente tocando los sabores en el mismo orden. En los demás, tocá las cartas, los botones o los dibujos que aparecen.',
+      'Cada minijuego da monedas para la Tienda. En Atrapa Dulces y Lluvia de Comida, arrastrá el dedo o usá las flechas. En el Runner, tocá la pantalla o presioná Espacio para saltar: tocá dos veces para hacer doble salto. En Palabras, adiviná la palabra de 5 letras en 6 intentos: verde es letra bien ubicada y naranja, letra en otro lugar. En la Sopa de Letras, arrastrá el dedo sobre las letras para marcar las palabras escondidas, en cualquier dirección. En la Heladería, armá el helado del cliente tocando los sabores en el mismo orden. En los demás, tocá las cartas, los botones o los dibujos que aparecen.',
       { titulo: 'Cómo jugar', icono: 'juegos', tinte: 'juegos', aceptar: '¡Entendido!' }
     );
   };
