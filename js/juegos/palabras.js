@@ -53,7 +53,13 @@ Object.assign(Minigames, {
       content.innerHTML = `
         ${Minigames.renderHeader('Palabras', Minigames.renderHUD('🔤', best))}
         <div class="game-stage stage-dom stage-palabras">
-          <div class="pal-pista" id="pal-pista"><button class="pal-btn-pista" id="pal-pedir-pista">💡 Ver pista</button></div>
+          <p class="pal-consigna">Adiviná la palabra secreta de <b>5 letras</b>. ¡Tenés 6 intentos!</p>
+          <div class="pal-pista" id="pal-pista"></div>
+          <div class="pal-leyenda">
+            <span><i class="pal-chip" data-estado="ok"></i>Bien ubicada</span>
+            <span><i class="pal-chip" data-estado="casi"></i>Está, pero en otro lugar</span>
+            <span><i class="pal-chip" data-estado="no"></i>No está</span>
+          </div>
           <div class="pal-grilla" id="pal-grilla" role="grid" aria-label="Intentos"></div>
           <div class="pal-teclado" id="pal-teclado"></div>
         </div>
@@ -106,7 +112,6 @@ Object.assign(Minigames, {
     tec.querySelectorAll('[data-tecla]').forEach((b) => {
       b.onclick = () => this.palabrasTecla(b.dataset.tecla);
     });
-    document.getElementById('pal-pedir-pista').onclick = () => this.mostrarPista();
   },
 
   nuevaPalabra() {
@@ -117,21 +122,12 @@ Object.assign(Minigames, {
     st.secreta = normalizar(item.palabra);
     st.filas = [];
     st.actual = '';
-    st.pista = false;
     st.activo = true;
 
     document.getElementById('pal-grilla').innerHTML = Array.from({ length: INTENTOS }, (_, f) =>
       `<div class="pal-fila" data-fila="${f}">${'<span class="pal-celda"></span>'.repeat(LARGO)}</div>`).join('');
-    document.getElementById('pal-pista').innerHTML = '<button class="pal-btn-pista" id="pal-pedir-pista">💡 Ver pista</button>';
-    document.getElementById('pal-pedir-pista').onclick = () => this.mostrarPista();
+    document.getElementById('pal-pista').textContent = `💡 Pista: ${item.pista}`;
     document.querySelectorAll('.pal-tecla[data-letra]').forEach((t) => { t.removeAttribute('data-estado'); });
-  },
-
-  mostrarPista() {
-    const st = this.palabrasEstado;
-    if (!st || !st.activo) return;
-    st.pista = true;
-    document.getElementById('pal-pista').textContent = `💡 ${st.item.pista}`;
   },
 
   palabrasTecla(t) {
@@ -197,7 +193,7 @@ Object.assign(Minigames, {
     const st = this.palabrasEstado;
     if (res.every((r) => r === 'ok')) {
       const restantes = INTENTOS - st.filas.length;
-      const ganados = 10 + restantes * 4 - (st.pista ? 5 : 0);
+      const ganados = 10 + restantes * 4;
       st.puntos += Math.max(5, ganados);
       st.racha++;
       Minigames.updateHudScore(st.puntos);
@@ -211,7 +207,6 @@ Object.assign(Minigames, {
     }
     if (st.filas.length >= INTENTOS) return this.terminarPalabras();
     st.activo = true;
-    if (st.filas.length === 3 && !st.pista) this.mostrarPista();
   },
 
   terminarPalabras() {

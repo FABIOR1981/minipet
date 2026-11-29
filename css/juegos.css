@@ -637,6 +637,13 @@
 /* ---------- Palabras ---------- */
 .stage-palabras { justify-content: space-between; gap: 6px; padding: 8px 6px; }
 .pal-pista { min-height: 30px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.82rem; font-weight: 700; color: var(--tinta-media); padding: 0 8px; }
+.pal-consigna { margin: 0; padding: 0 44px 0 8px; text-align: center; font-size: 0.9rem; font-weight: 700; color: var(--tinta); }
+.pal-leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 0.7rem; font-weight: 700; color: var(--tinta-media); }
+.pal-leyenda span { display: inline-flex; align-items: center; gap: 4px; }
+.pal-chip { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.pal-chip[data-estado="ok"] { background: #4cb872; }
+.pal-chip[data-estado="casi"] { background: #f2a93b; }
+.pal-chip[data-estado="no"] { background: #a79bb8; }
 .pal-btn-pista { border: none; background: var(--lila-100, #f1e6ff); color: var(--tinta); font: inherit; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
 .pal-grilla { display: grid; gap: 5px; flex: 0 0 auto; }
 .pal-fila { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
