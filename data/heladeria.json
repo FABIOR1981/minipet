@@ -1,0 +1,14 @@
+{
+  "tiempo": 45,
+  "sabores": [
+    { "id": "frutilla", "nombre": "Frutilla", "color": "#ff8fb1" },
+    { "id": "chocolate", "nombre": "Chocolate", "color": "#8d5a3b" },
+    { "id": "vainilla", "nombre": "Vainilla", "color": "#fff0b3" },
+    { "id": "menta", "nombre": "Menta", "color": "#8ee6c0" },
+    { "id": "dulce", "nombre": "Dulce de leche", "color": "#d9954a" },
+    { "id": "limon", "nombre": "Limón", "color": "#ffe14d" }
+  ],
+  "clientes": ["🐱", "🐶", "🐰", "🐻", "🐼", "🦊", "🐸", "🐵", "🐹", "🦁"],
+  "frasesOk": ["¡Qué rico!", "¡Gracias!", "¡Mi favorito!", "¡Delicioso!"],
+  "frasesMal": ["¡Ese no pedí!", "Mmm, no…", "¡Eso no!"]
+}

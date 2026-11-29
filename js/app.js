@@ -9,6 +9,8 @@ import './juegos/explota-globos.js';
 import './juegos/juegos-base.js';
 import './juegos/lluvia-comida.js';
 import './juegos/mascota-mini.js';
+import './juegos/heladeria.js';
+import './juegos/palabras.js';
 import './juegos/parejas.js';
 import './juegos/runner-magico.js';
 import './juegos/simon-memoria.js';
