@@ -14,6 +14,7 @@ import './juegos/palabras.js';
 import './juegos/parejas.js';
 import './juegos/runner-magico.js';
 import './juegos/simon-memoria.js';
+import './juegos/sopa-letras.js';
 import './juegos/torre-postres.js';
 import './juegos/vestir-igual.js';
 import './mascota-visual.js';
