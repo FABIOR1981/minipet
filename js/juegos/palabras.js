@@ -126,8 +126,17 @@ Object.assign(Minigames, {
 
     document.getElementById('pal-grilla').innerHTML = Array.from({ length: INTENTOS }, (_, f) =>
       `<div class="pal-fila" data-fila="${f}">${'<span class="pal-celda"></span>'.repeat(LARGO)}</div>`).join('');
-    document.getElementById('pal-pista').textContent = `💡 Pista: ${item.pista}`;
+    st.pista = false;
+    document.getElementById('pal-pista').innerHTML = '<button class="pal-btn-pista" id="pal-pedir-pista">💡 Ver pista (−5 puntos)</button>';
+    document.getElementById('pal-pedir-pista').onclick = () => this.mostrarPista();
     document.querySelectorAll('.pal-tecla[data-letra]').forEach((t) => { t.removeAttribute('data-estado'); });
+  },
+
+  mostrarPista() {
+    const st = this.palabrasEstado;
+    if (!st || !st.item || st.pista) return;
+    st.pista = true;
+    document.getElementById('pal-pista').textContent = `💡 Pista: ${st.item.pista}`;
   },
 
   palabrasTecla(t) {
@@ -193,7 +202,7 @@ Object.assign(Minigames, {
     const st = this.palabrasEstado;
     if (res.every((r) => r === 'ok')) {
       const restantes = INTENTOS - st.filas.length;
-      const ganados = 10 + restantes * 4;
+      const ganados = 10 + restantes * 4 - (st.pista ? 5 : 0);
       st.puntos += Math.max(5, ganados);
       st.racha++;
       Minigames.updateHudScore(st.puntos);
@@ -207,6 +216,8 @@ Object.assign(Minigames, {
     }
     if (st.filas.length >= INTENTOS) return this.terminarPalabras();
     st.activo = true;
+    // Tras el 3.er intento fallido la pista aparece sola
+    if (st.filas.length === 3) this.mostrarPista();
   },
 
   terminarPalabras() {
